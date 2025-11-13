@@ -1,0 +1,61 @@
+.terraform/
+
+# Terraform state files
+*.tfstate
+*.tfstate.backup
+.terraform.tfstate
+.terraform.tfstate.backup
+.terraform.tfstate.d/
+
+# Crash log
+crash.log
+
+# Ignore override and local variable files that may contain secrets
+override.tf
+override.tf.json
+*_override.tf
+*.tfvars
+*.tfvars.json
+
+# Ignore plan output
+*.plan
+
+# Local CLI config
+.terraformrc
+terraform.rc
+
+# Do not ignore the lock file - it should be committed to ensure provider versions are reproducible
+# .terraform.lock.hcl
+
+# Sensitive files (keys, certificates)
+*.pem
+*.key
+*.crt
+
+# Editor and OS files
+.vscode/
+.idea/
+*.swp
+*~
+*.sublime-workspace
+*.sublime-project
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Logs and backups
+*.log
+*.bak
+*.backup
+
+# Environment files
+.env
+.env.*
+
+# Terraform plugin cache (optional)
+.terraform/plugins/
+
+# Jenkins workspace/build artifacts (if any generated locally)
+jenkins-agent-workspace/
+build/
+
