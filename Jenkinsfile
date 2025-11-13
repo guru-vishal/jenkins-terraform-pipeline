@@ -22,7 +22,7 @@ pipeline {
         stage('Init Terraform') {
             steps {
                 echo "Initializing Terraform..."
-                bat 'terraform init'
+                bat 'cd infra && terraform init'
             }
         }
 
@@ -30,21 +30,21 @@ pipeline {
             steps {
                 echo "Selecting workspace for ${params.ENVIRONMENT}"
                 bat '''
-                terraform workspace list
-                terraform workspace select %ENVIRONMENT% || terraform workspace new %ENVIRONMENT%
+                cd infra && terraform workspace list
+                cd infra && terraform workspace select %ENVIRONMENT% || cd infra && terraform workspace new %ENVIRONMENT%
                 '''
             }
         }
 
         stage('Validate') {
             steps {
-                bat 'terraform validate'
+                bat 'cd infra &&terraform validate'
             }
         }
 
         stage('Plan') {
             steps {
-                bat "set AWS_ACCESS_KEY_ID=%AWS_CREDS_USR% && set AWS_SECRET_ACCESS_KEY=%AWS_CREDS_PSW% && terraform plan -var-file=%ENVIRONMENT%.tfvars -out=tfplan"
+                bat "cd infra && set AWS_ACCESS_KEY_ID=%AWS_CREDS_USR% && set AWS_SECRET_ACCESS_KEY=%AWS_CREDS_PSW% && terraform plan -var-file=%ENVIRONMENT%.tfvars -out=tfplan"
             }
         }
 
@@ -53,7 +53,7 @@ pipeline {
                 expression { params.ENVIRONMENT == 'staging' || params.ENVIRONMENT == 'production' }
             }
             steps {
-                bat "set AWS_ACCESS_KEY_ID=%AWS_CREDS_USR% && set AWS_SECRET_ACCESS_KEY=%AWS_CREDS_PSW% && terraform apply -auto-approve tfplan"
+                bat "cd infra && set AWS_ACCESS_KEY_ID=%AWS_CREDS_USR% && set AWS_SECRET_ACCESS_KEY=%AWS_CREDS_PSW% && terraform apply -auto-approve tfplan"
             }
         }
     }
